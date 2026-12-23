@@ -7,7 +7,8 @@
   // নিজের ডোমেইন নেই এমন আসল github.io সাইটের জন্য '2099-12-31' দিন।
   var DEMOS = {
     'dr-upal-chowdhury': '2026-12-30',
-    'royal-diagnostic-bhola': '2026-12-30'
+    'royal-diagnostic-bhola': '2026-12-30',
+    'dr-md-nasir-uddin': '2026-12-30'
   };
 
   var WA_NUMBER = '8801631293505';
