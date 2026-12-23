@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zayvik Demo Lock Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Hind Siliguri', system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px 16px; }
+    .wrap { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p { margin: 0 0 18px; color: #475569; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; font-size: 12px; text-transform: uppercase; color: #475569; }
+    .open { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ecfdf5; color: #047857; font-weight: 700; font-size: 12px; }
+    .exp { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #fef2f2; color: #b91c1c; font-weight: 700; font-size: 12px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Zayvik GitHub Demo Lock Control</h1>
+    <p>সক্রিয় ডেমো তালিকা সরাসরি <code>lock.js</code> থেকে লোড হচ্ছে। নতুন কোনো ডেমো চালু বা মেয়াদ বাড়াতে <code>lock.js</code>-এর <code>DEMOS</code> তালিকায় রিপোজিটরির নাম ও তারিখ যোগ করুন।</p>
+    <table>
+      <thead>
+        <tr>
+          <th>রিপোজিটরি</th>
+          <th>মেয়াদ শেষ তারিখ</th>
+          <th>অবস্থা (Asia/Dhaka)</th>
+        </tr>
+      </thead>
+      <tbody id="demo-list-body"></tbody>
+    </table>
+  </div>
+  <script src="lock.js"></script>
+  <script>
+    (function () {
+      var demos = (window.ZayvikDemoLock && window.ZayvikDemoLock.DEMOS) || {};
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      var tbody = document.getElementById('demo-list-body');
+      var keys = Object.keys(demos);
+      tbody.innerHTML = keys.map(function (k) {
+        var exp = demos[k];
+        var ok = today <= exp;
+        return '<tr><td><a href="https://esakulislamlsiam.github.io/' + k + '/" target="_blank" rel="noopener">' + k + '</a></td><td>' + exp + '</td><td><span class="' + (ok ? 'open' : 'exp') + '">' + (ok ? 'খোলা' : 'মেয়াদ শেষ') + '</span></td></tr>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>
