@@ -9,7 +9,8 @@
     'dr-upal-chowdhury': '2026-12-30',
     'royal-diagnostic-bhola': '2026-12-30',
     'dr-md-nasir-uddin': '2026-12-30',
-    'sajib-medicine-center': '2026-12-30'
+    'sajib-medicine-center': '2026-12-30',
+    'health-support-call-center': '2026-12-30'
   };
 
   var WA_NUMBER = '8801631293505';
