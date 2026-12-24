@@ -11,7 +11,8 @@
     'dr-md-nasir-uddin': '2026-12-30',
     'sajib-medicine-center': '2026-12-30',
     'health-support-call-center': '2026-12-30',
-    'the-vision-eye-clinic': '2026-12-25T01:05:00+06:00'
+    'the-vision-eye-clinic': '2026-12-25T01:05:00+06:00',
+    'dr-mofakh-khairul-islam': '2026-12-31'
   };
 
   var WA_NUMBER = '8801631293505';
