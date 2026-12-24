@@ -1,16 +1,17 @@
 (function () {
   "use strict";
 
-  // ==================== সক্রিয় ডেমো তালিকা (তারিখ: YYYY-MM-DD) ====================
-  // কাউকে আবার দেখাতে চাইলে নিচে রিপোজিটরির নাম আর শেষ তারিখ যোগ করুন,
-  // যেমন: 'lalbagh-dental-care-clinic': '2026-12-27'
+  // ==================== সক্রিয় ডেমো তালিকা (YYYY-MM-DD বা YYYY-MM-DDTHH:MM:SS+06:00) ====================
+  // কাউকে আবার দেখাতে চাইলে নিচে রিপোজিটরির নাম আর শেষ তারিখ বা সময় যোগ করুন,
+  // যেমন: 'lalbagh-dental-care-clinic': '2026-12-27' অথবা ১২ ঘণ্টার জন্য '2026-12-25T01:05:00+06:00'
   // নিজের ডোমেইন নেই এমন আসল github.io সাইটের জন্য '2099-12-31' দিন।
   var DEMOS = {
     'dr-upal-chowdhury': '2026-12-30',
     'royal-diagnostic-bhola': '2026-12-30',
     'dr-md-nasir-uddin': '2026-12-30',
     'sajib-medicine-center': '2026-12-30',
-    'health-support-call-center': '2026-12-30'
+    'health-support-call-center': '2026-12-30',
+    'the-vision-eye-clinic': '2026-12-25T01:05:00+06:00'
   };
 
   var WA_NUMBER = '8801631293505';
@@ -84,9 +85,17 @@
     if (!repo || repo === 'demo-lock') return;
 
     var expiry = Object.prototype.hasOwnProperty.call(DEMOS, repo) ? DEMOS[repo] : '';
-    var today = getDhakaToday();
+    var isActive = false;
+    if (expiry) {
+      if (expiry.indexOf('T') !== -1) {
+        var ts = Date.parse(expiry);
+        isActive = !isNaN(ts) && Date.now() <= ts;
+      } else {
+        isActive = getDhakaToday() <= expiry;
+      }
+    }
 
-    if (expiry && today <= expiry) {
+    if (isActive) {
       return; // ডেমো এখনো সক্রিয়
     }
 
