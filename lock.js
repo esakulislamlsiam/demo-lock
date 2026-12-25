@@ -14,7 +14,9 @@
     'the-vision-eye-clinic': '2026-12-27',
     'dr-mofakh-khairul-islam': '2026-12-31',
     'bogura-homeopathic-health-aid': '2026-12-31',
-    'sadi-health-care': '2026-12-31'
+    'sadi-health-care': '2026-12-31',
+    'dr-nadia-sultana-kakon': '2026-12-31',
+    'dr-nadia-sultana-kakon': '2026-12-31'
   };
 
   var WA_NUMBER = '8801631293505';
